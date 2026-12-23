@@ -157,3 +157,7 @@ json
 • Sensitive database credentials are injected into Lambda as encrypted environment variables at deploy time. <br>
 • Cross-service authentication relies on AWS IAM Instance Profiles rather than static IAM user access keys.
 
+## Live Production Application
+
+This serverless microservice is actively deployed and integrated into my live Services & Portfolio platform:
+* **Live Website:** [MyServices Live Production App](https://my-services-pi.vercel.app)
