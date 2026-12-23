@@ -23,9 +23,9 @@ This service acts as an isolated data-deletion microservice invoked securely by 
 
 # Key Engineering Highlights
 
-• Zero Hardcoded Credentials: Configures an AWS IAM Role and Instance Profile (ec2_backend_role) with a least-privilege policy granting lambda:InvokeFunction exclusively for this function's ARN.
-• Cross-Platform Build Pipeline (build.ps1): Downloads pre-compiled manylinux2014_x86_64 Python 3.12 wheels (pymongo, bson) on Windows so C-extension binaries run natively on Amazon Linux Lambda runtimes.
-• Warm-Start Connection Pooling (src/utils/db.py): Caches the MongoClient instance outside the Lambda handler to reuse open TCP/TLS connections across consecutive invocations.
+• Zero Hardcoded Credentials: Configures an AWS IAM Role and Instance Profile (ec2_backend_role) with a least-privilege policy granting lambda:InvokeFunction exclusively for this function's ARN. <br>
+• Cross-Platform Build Pipeline (build.ps1): Downloads pre-compiled manylinux2014_x86_64 Python 3.12 wheels (pymongo, bson) on Windows so C-extension binaries run natively on Amazon Linux Lambda runtimes. <br>
+• Warm-Start Connection Pooling (src/utils/db.py): Caches the MongoClient instance outside the Lambda handler to reuse open TCP/TLS connections across consecutive invocations. <br>
 • Deterministic Deployments: Uses Terraform's archive_file data source with source_code_hash (output_base64sha256) to automatically detect code changes and update Lambda artifacts only when the bundle changes.
 
 ## Project Structure
@@ -52,15 +52,15 @@ aws-lambda-terraform-deployment/
 ```
 
 ## Tech Stack
-• Runtime & Language: Python 3.12, PyMongo (bson.ObjectId)
-• Infrastructure as Code: HashiCorp Terraform (hashicorp/aws, hashicorp/archive)
-• Cloud Services: AWS Lambda, AWS IAM, Amazon CloudWatch Logs, MongoDB Atlas
+• Runtime & Language: Python 3.12, PyMongo (bson.ObjectId) <br>
+• Infrastructure as Code: HashiCorp Terraform (hashicorp/aws, hashicorp/archive) <br>
+• Cloud Services: AWS Lambda, AWS IAM, Amazon CloudWatch Logs, MongoDB Atlas <br>
 • Build Tooling: PowerShell (pip --platform manylinux2014_x86_64)
 
 ## Prerequisites
-• Terraform (>= 1.5.0)
-• AWS CLI configured with valid credentials (aws configure)
-• Python 3.12 & pip
+• Terraform (>= 1.5.0) <br>
+• AWS CLI configured with valid credentials (aws configure) <br>
+• Python 3.12 & pip <br>
 • A MongoDB Atlas cluster URI
 
 ## Setup & Deployment
@@ -151,7 +151,7 @@ json
 
 ## Security Practices
 
-• terraform.tfvars, *.tfstate, .terraform/, and build/ are strictly excluded via .gitignore.
-• Sensitive database credentials are injected into Lambda as encrypted environment variables at deploy time.
+• terraform.tfvars, *.tfstate, .terraform/, and build/ are strictly excluded via .gitignore. <br>
+• Sensitive database credentials are injected into Lambda as encrypted environment variables at deploy time. <br>
 • Cross-service authentication relies on AWS IAM Instance Profiles rather than static IAM user access keys.
 
