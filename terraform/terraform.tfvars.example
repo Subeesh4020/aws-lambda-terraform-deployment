@@ -1,0 +1,7 @@
+# make necessary changes and rename this file to terraform.tfvars
+
+aws_region        = "ap-southeast-2"
+mongodb_uri       = "mongodb+srv://<username>:<password>@<cluster>.mongodb.net/?retryWrites=true&w=majority"
+mongodb_db        = "myservices"
+lambda_func_name  = "delete-contact-message"
+ec2_role_name     = "my-services-backend-ec2-role"
