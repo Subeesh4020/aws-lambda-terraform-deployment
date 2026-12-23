@@ -19,7 +19,7 @@ This service acts as an isolated data-deletion microservice invoked securely by 
                                                             │      MongoDB Atlas       │
                                                             │    (Document Storage)    │
                                                             └──────────────────────────┘
-
+```
 
 # Key Engineering Highlights
 
@@ -30,7 +30,7 @@ This service acts as an isolated data-deletion microservice invoked securely by 
 
 ## Project Structure
 
-```
+```text
 aws-lambda-terraform-deployment/
 ├── src/
 │   ├── lambda_function.py          # Entry point handler & action router
@@ -70,13 +70,15 @@ aws-lambda-terraform-deployment/
 Copy the example variables file and fill in your MongoDB Atlas connection details:
 
 powershell
-```
+
+```ps1
 Copy-Item terraform\terraform.tfvars.example terraform\terraform.tfvars
 ```
 
 Edit terraform/terraform.tfvars:
 hcl
-```
+
+```hcl
 aws_region       = "ap-southeast-2"
 mongodb_uri      = "mongodb+srv://<username>:<password>@<cluster>.mongodb.net/?retryWrites=true&w=majority"
 mongodb_db       = "myservices"
@@ -89,7 +91,8 @@ ec2_role_name    = "my-services-backend-ec2-role"
 
 Run the PowerShell build script to install Linux-compatible wheels and package src/ into build/:
 powershell
-```
+
+```ps1
 .\build.ps1
 ```
 
@@ -97,7 +100,8 @@ powershell
 
 Initialize Terraform and apply the infrastructure configuration:
 powershell
-```
+
+```ps1
 cd terraform
 terraform init
 terraform apply
@@ -110,7 +114,8 @@ terraform apply
 Invoke via AWS CLI
 
 powershell
-```
+
+```ps1
 aws lambda invoke `
   --function-name delete-contact-message `
   --region ap-southeast-2 `

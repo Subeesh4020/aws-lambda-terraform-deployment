@@ -9,6 +9,7 @@ venv/
 # Python & Build Artifacts
 build/
 *.zip
+debug.log
 
 # Terraform State, Binaries & Secrets (CRITICAL - NEVER COMMIT THESE!)
 **/.terraform/*
