@@ -1,6 +1,8 @@
 # AWS Lambda & Terraform Deployment
 
-A production-ready serverless Python microservice provisioned with **HashiCorp Terraform**. This repository demonstrates Infrastructure as Code (IaC) on AWS, cross-platform Linux dependency packaging from Windows, least-privilege IAM role authentication for EC2-to-Lambda invocation, and warm-start connection caching with **MongoDB Atlas**.
+A production-grade serverless Python microservice provisioned with HashiCorp Terraform, deployed as a decoupled feature module for **my live Services & Portfolio web application**. While the **core frontend and backend repositories remain private to protect the active production codebase**, this standalone repository open-sources the live serverless integration—featuring **Infrastructure as Code (IaC)**, **cross-platform Linux dependency packaging from Windows**, **least-privilege IAM authentication** for EC2-to-Lambda invocation, and **warm-start connection caching with MongoDB Atlas**.
+
+> **Architectural Note:** Rather than simply adding a standard controller, service, and repository block inside my existing self-managed Node.js backend on AWS EC2, I deliberately decoupled this feature into an AWS Lambda microservice to demonstrate how serverless compute complements and scales a traditional backend in production.
 
 ---
 
